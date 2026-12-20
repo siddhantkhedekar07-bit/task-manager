@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Task Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <span class="brand">TaskManager</span>
+      <div class="nav-links">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="projects.html">Projects</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="users.html" id="nav-users" class="hidden">Users</a>
+      </div>
+      <div class="nav-user">
+        <span id="nav-username"></span>
+        <span id="nav-role" class="badge"></span>
+        <button class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <span id="welcome-text" style="color: var(--muted)"></span>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-state" class="state-box">
+      <div class="spinner"></div>
+      <p>Loading dashboard...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="error-state" class="alert alert-error hidden"></div>
+
+    <!-- Data -->
+    <div id="dashboard-content" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="label">Total Projects</div>
+          <div class="value" id="stat-projects">0</div>
+        </div>
+        <div class="stat-card open">
+          <div class="label">Open Tasks</div>
+          <div class="value" id="stat-open">0</div>
+        </div>
+        <div class="stat-card progress">
+          <div class="label">In Progress</div>
+          <div class="value" id="stat-progress">0</div>
+        </div>
+        <div class="stat-card done">
+          <div class="label">Completed</div>
+          <div class="value" id="stat-done">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Total Tasks</div>
+          <div class="value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--danger)">
+          <div class="label">Overdue Tasks</div>
+          <div class="value" id="stat-overdue">0</div>
+        </div>
+        <div class="stat-card hidden" id="users-card">
+          <div class="label">Total Users</div>
+          <div class="value" id="stat-users">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick links</h3>
+        <p style="margin: 8px 0 12px; color: var(--muted)">Jump to your work</p>
+        <div class="actions">
+          <a href="projects.html" class="btn">View Projects</a>
+          <a href="tasks.html" class="btn btn-secondary">View Tasks</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

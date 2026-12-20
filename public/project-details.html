@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details | Task Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <span class="brand">TaskManager</span>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="users.html" id="nav-users" class="hidden">Users</a>
+      </div>
+      <div class="nav-user">
+        <span id="nav-username"></span>
+        <span id="nav-role" class="badge"></span>
+        <button class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <p style="margin-bottom: 12px"><a href="projects.html">&larr; Back to projects</a></p>
+
+    <div id="loading-state" class="state-box">
+      <div class="spinner"></div>
+      <p>Loading project...</p>
+    </div>
+    <div id="error-state" class="alert alert-error hidden"></div>
+
+    <div id="project-content" class="hidden">
+      <!-- Project info -->
+      <div class="card">
+        <div class="page-header" style="margin-bottom: 8px">
+          <h1 id="project-name"></h1>
+          <span id="project-status" class="badge"></span>
+        </div>
+        <p id="project-desc" style="color: var(--muted)"></p>
+        <p style="margin-top: 10px; font-size: 0.85rem; color: var(--muted)">
+          Created by <strong id="project-owner"></strong> on <span id="project-date"></span>
+        </p>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
+        <p style="font-size: 0.8rem; color: var(--muted)" id="progress-text"></p>
+      </div>
+
+      <!-- Tasks of this project -->
+      <div class="page-header">
+        <h2>Tasks in this project</h2>
+        <button class="btn hidden" id="new-task-btn">+ Add Task</button>
+      </div>
+
+      <div id="tasks-loading" class="state-box hidden">
+        <div class="spinner"></div>
+        <p>Loading tasks...</p>
+      </div>
+      <div id="tasks-empty" class="state-box hidden"><p>No tasks in this project yet.</p></div>
+
+      <div class="table-wrap hidden" id="tasks-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th><th>Status</th><th>Priority</th>
+              <th>Assignee</th><th>Due date</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Task create / edit modal -->
+  <div class="modal-overlay hidden" id="task-modal">
+    <div class="modal">
+      <h2 id="task-modal-title">New Task</h2>
+      <div id="task-form-message" class="alert alert-error hidden"></div>
+
+      <form id="task-form" novalidate>
+        <div class="form-group" id="t-title-group">
+          <label for="t-title">Title</label>
+          <input type="text" id="t-title" placeholder="e.g. Design homepage">
+          <div class="field-error" id="t-title-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="t-desc">Description</label>
+          <textarea id="t-desc" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="t-assignee">Assign to</label>
+          <select id="t-assignee">
+            <option value="">Unassigned</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="t-status">Status</label>
+          <select id="t-status">
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="t-priority">Priority</label>
+          <select id="t-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="t-due-group">
+          <label for="t-due">Due date</label>
+          <input type="date" id="t-due">
+          <div class="field-error" id="t-due-error"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="task-cancel-btn">Cancel</button>
+          <button type="submit" class="btn" id="task-save-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/project-details.js"></script>
+</body>
+</html>
